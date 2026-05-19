@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carnet de Competences — Mohammed Reda El Amrani</title>
+    <meta name="description" content="carnet_competences_reda">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0f1119;
+            --bg-secondary: #161822;
+            --bg-card: #1c1f2e;
+            --bg-card-hover: #232640;
+            --accent: #e8a838;
+            --accent-soft: rgba(232, 168, 56, 0.15);
+            --accent-glow: rgba(232, 168, 56, 0.08);
+            --text-primary: #e8e6e1;
+            --text-secondary: #9a978f;
+            --text-muted: #5c5a54;
+            --border: rgba(232, 168, 56, 0.12);
+            --border-subtle: rgba(255,255,255,0.06);
+            --tag-bg: rgba(232, 168, 56, 0.1);
+            --tag-text: #e8a838;
+            --green: #4ade80;
+            --blue: #60a5fa;
+            --purple: #a78bfa;
+            --rose: #fb7185;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        ::selection {
+            background: var(--accent);
+            color: var(--bg-primary);
+        }
+
+        /* ── NAV ── */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 260px;
+            height: 100vh;
+            background: var(--bg-secondary);
+            border-right: 1px solid var(--border-subtle);
+            padding: 2.5rem 1.5rem;
+            display: flex;
+            flex-direction: column;
+            z-index: 100;
+            overflow-y: auto;
+        }
+
+        nav .nav-brand {
+            font-family: 'DM Serif Display', serif;
+            font-size: 1.15rem;
+            color: var(--accent);
+            margin-bottom: 0.25rem;
+        }
+
+        nav .nav-subtitle {
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 2.5px;
+            color: var(--text-muted);
+            margin-bottom: 2.5rem;
+        }
+
+        nav .nav-group {
+            margin-bottom: 1.5rem;
+        }
+
+        nav .nav-group-title {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-muted);
+            margin-bottom: 0.6rem;
+            padding-left: 0.5rem;
+        }
+
+        nav a {
+            display: block;
+            padding: 0.45rem 0.75rem;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.85rem;
+            border-radius: 6px;
+            transition: all 0.2s;
+            margin-bottom: 2px;
+        }
+
+        nav a:hover, nav a.active {
+            color: var(--accent);
+            background: var(--accent-glow);
+        }
+
+        nav .nav-footer {
+            margin-top: auto;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        nav .nav-footer a {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+
+        /* ── MAIN ── */
+        main {
+            margin-left: 260px;
+            min-height: 100vh;
+        }
+
+        /* ── HERO ── */
+        .hero {
+            padding: 6rem 4rem 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -120px;
+            right: -120px;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, var(--accent-soft) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero-eyebrow {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        .hero h1 {
+            font-family: 'DM Serif Display', serif;
+            font-size: 3.2rem;
+            font-weight: 400;
+            line-height: 1.15;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 span {
+            color: var(--accent);
+        }
+
+        .hero-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .hero-meta-item {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .hero-meta-item strong {
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+
+        .hero-intro {
+            max-width: 720px;
+            font-size: 1rem;
+            color: var(--text-secondary);
+            line-height: 1.85;
+        }
+
+        /* ── SECTIONS ── */
+        section {
+            padding: 4rem 4rem;
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        .section-header {
+            margin-bottom: 3rem;
+        }
+
+        .section-header .eyebrow {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+
+        .section-header h2 {
+            font-family: 'DM Serif Display', serif;
+            font-size: 2rem;
+            font-weight: 400;
+        }
+
+        .section-header h2 em {
+            color: var(--accent);
+            font-style: italic;
+        }
+
+        /* ── TIMELINE ── */
+        .timeline {
+            position: relative;
+            padding-left: 2rem;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--accent), var(--border-subtle));
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 2.5rem;
+            padding-left: 1.5rem;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -2.35rem;
+            top: 0.55rem;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--accent);
+            border: 2px solid var(--bg-primary);
+        }
+
+        .timeline-date {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--accent);
+            margin-bottom: 0.3rem;
+        }
+
+        .timeline-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.15rem;
+        }
+
+        .timeline-place {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.4rem;
+        }
+
+        .timeline-desc {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            line-height: 1.7;
+        }
+
+        /* ── CARDS ── */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            padding: 1.75rem;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            border-color: var(--border);
+            background: var(--bg-card-hover);
+            transform: translateY(-2px);
+        }
+
+        .card-badge {
+            display: inline-block;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--accent);
+            background: var(--accent-soft);
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            margin-bottom: 0.75rem;
+        }
+
+        .card h3 {
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            line-height: 1.4;
+        }
+
+        .card-context {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 0.75rem;
+        }
+
+        .card p {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-bottom: 1rem;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+        }
+
+        .tag {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.68rem;
+            background: var(--tag-bg);
+            color: var(--tag-text);
+            padding: 0.2rem 0.55rem;
+            border-radius: 4px;
+        }
+
+        /* ── SKILLS BARS ── */
+        .skills-category {
+            margin-bottom: 2.5rem;
+        }
+
+        .skills-category-title {
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 1.2rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .skill-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.55rem 0;
+        }
+
+        .skill-name {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            flex: 1;
+        }
+
+        .skill-level {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.72rem;
+            padding: 0.15rem 0.55rem;
+            border-radius: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .level-expert { background: rgba(74,222,128,0.12); color: var(--green); }
+        .level-avance { background: rgba(96,165,250,0.12); color: var(--blue); }
+        .level-confirme { background: rgba(167,139,250,0.12); color: var(--purple); }
+        .level-intermediaire { background: rgba(251,113,133,0.12); color: var(--rose); }
+        .level-natif { background: rgba(74,222,128,0.12); color: var(--green); }
+        .level-courant { background: rgba(96,165,250,0.12); color: var(--blue); }
+        .level-b1 { background: rgba(167,139,250,0.12); color: var(--purple); }
+
+        /* ── SAVOIR-FAIRE / ETRE ── */
+        .sf-item {
+            padding: 1.5rem 0;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .sf-item:last-child { border-bottom: none; }
+
+        .sf-item h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .sf-item p {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            line-height: 1.75;
+        }
+
+        /* ── AMBITIONS ── */
+        .ambitions-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .ambition-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            padding: 1.5rem;
+        }
+
+        .ambition-box h3 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            color: var(--accent);
+        }
+
+        .ambition-box ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .ambition-box ul li {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            padding: 0.3rem 0;
+            padding-left: 1.2rem;
+            position: relative;
+        }
+
+        .ambition-box ul li::before {
+            content: '—';
+            position: absolute;
+            left: 0;
+            color: var(--text-muted);
+        }
+
+        .ambition-conclusion {
+            background: linear-gradient(135deg, var(--bg-card), var(--bg-card-hover));
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+
+        .ambition-conclusion p {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            line-height: 1.85;
+            margin-bottom: 1.25rem;
+        }
+
+        .devise {
+            font-family: 'DM Serif Display', serif;
+            font-size: 1.3rem;
+            color: var(--accent);
+            font-style: italic;
+            margin-top: 1.5rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border);
+        }
+
+        /* ── BENEVOLE ── */
+        .benevole-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            padding: 1.75rem;
+            margin-bottom: 1.5rem;
+            transition: all 0.3s;
+        }
+
+        .benevole-item:hover {
+            border-color: var(--border);
+        }
+
+        .benevole-item h3 {
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .benevole-item .card-context {
+            margin-bottom: 0.75rem;
+        }
+
+        .benevole-item p {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            line-height: 1.75;
+        }
+
+        /* ── FOOTER ── */
+        footer {
+            padding: 2rem 4rem;
+            border-top: 1px solid var(--border-subtle);
+            text-align: center;
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+
+        /* ── MOBILE ── */
+        @media (max-width: 900px) {
+            nav {
+                position: relative;
+                width: 100%;
+                height: auto;
+                padding: 1.5rem;
+                border-right: none;
+                border-bottom: 1px solid var(--border-subtle);
+            }
+            nav .nav-group { display: inline-block; margin-right: 1.5rem; }
+            nav .nav-group-title { display: none; }
+            nav a { display: inline-block; padding: 0.3rem 0.5rem; font-size: 0.78rem; }
+            main { margin-left: 0; }
+            .hero { padding: 3rem 1.5rem 2rem; }
+            .hero h1 { font-size: 2rem; }
+            section { padding: 2.5rem 1.5rem; }
+            .cards-grid { grid-template-columns: 1fr; }
+            .ambitions-grid { grid-template-columns: 1fr; }
+            .hero-meta { flex-direction: column; gap: 0.5rem; }
+        }
+
+        /* ── ANIMATIONS ── */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero, section {
+            animation: fadeInUp 0.6s ease-out both;
+        }
+
+        section:nth-child(2) { animation-delay: 0.1s; }
+        section:nth-child(3) { animation-delay: 0.15s; }
+    </style>
+</head>
+<body>
+
+<!-- ═══════════ NAV ═══════════ -->
+<nav>
+    <div class="nav-brand">M. R. El Amrani</div>
+    <div class="nav-subtitle">Carnet de Competences</div>
+
+    <div class="nav-group">
+        <div class="nav-group-title">Identite</div>
+        <a href="#apropos">A propos de moi</a>
+        <a href="#formation">Ma formation</a>
+    </div>
+    <div class="nav-group">
+        <div class="nav-group-title">Experience</div>
+        <a href="#experiences">Experiences pro</a>
+        <a href="#projets">Projets realises</a>
+        <a href="#benevole">Engagement benevole</a>
+    </div>
+    <div class="nav-group">
+        <div class="nav-group-title">Competences</div>
+        <a href="#savoirs">Savoirs techniques</a>
+        <a href="#savoirfaire">Savoir-faire</a>
+        <a href="#savoiretre">Savoir-etre</a>
+    </div>
+    <div class="nav-group">
+        <div class="nav-group-title">Projet pro</div>
+        <a href="#ambitions">Mes ambitions</a>
+    </div>
+
+    <div class="nav-footer">
+        <a href="https://github.com/Redalamr" target="_blank">GitHub ↗</a>
+    </div>
+</nav>
+
+<!-- ═══════════ MAIN ═══════════ -->
+<main>
+
+    <!-- ── HERO ── -->
+    <section class="hero" id="apropos">
+        <div class="hero-eyebrow">Carnet de Competences ING4</div>
+        <h1>Mohammed Reda<br><span>El Amrani</span></h1>
+
+        <div class="hero-meta">
+            <div class="hero-meta-item"><strong>Ecole</strong> ESAIP Angers — ING4 IA</div>
+            <div class="hero-meta-item"><strong>Origine</strong> Tanger, Maroc</div>
+            <div class="hero-meta-item"><strong>Contact</strong> medredaelam@gmail.com</div>
+            <div class="hero-meta-item"><strong>Tel</strong> +33 7 75 48 22 471</div>
+            <div class="hero-meta-item"><strong>Objectif</strong> Stage en Computer Vision &amp; IA Appliquee</div>
+        </div>
+
+        <p class="hero-intro">
+            Etudiant en quatrieme annee du cycle ingenieur a l'ESAIP Angers, specialise en Intelligence Artificielle avec un fort interet pour la vision par ordinateur. Forme en classes preparatoires MP au Maroc puis passe par l'ISEN avant de rejoindre l'ESAIP pour une specialisation IA, j'ai consolide mon parcours par un semestre Erasmus+ a Budapest. Je recherche un stage ou je pourrai appliquer mes competences en computer vision, apprentissage automatique et developpement de pipelines IA a des problematiques concretes. Direct, rigoureux et autonome, je privilegie la resolution de problemes reels a la theorie abstraite.
+        </p>
+    </section>
+
+    <!-- ── FORMATION ── -->
+    <section id="formation">
+        <div class="section-header">
+            <div class="eyebrow">Parcours academique</div>
+            <h2>Ma <em>formation</em></h2>
+        </div>
+
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-date">Septembre 2024 — Juillet 2027</div>
+                <div class="timeline-title">Cycle Ingenieur — Majeure Intelligence Artificielle</div>
+                <div class="timeline-place">ESAIP Angers, France</div>
+                <div class="timeline-desc">Formation d'ingenieur specialisee en IA : apprentissage automatique, vision par ordinateur, IA generative, fine-tuning de modeles, evaluation de LLMs, projets appliques en equipe et ingenierie logicielle.</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-date">Fevrier 2025 — Juillet 2025</div>
+                <div class="timeline-title">Semestre a l'etranger — Erasmus+</div>
+                <div class="timeline-place">Budapest University of Technology and Economics, Hongrie</div>
+                <div class="timeline-desc">Mobilite internationale en contexte anglophone. Adaptation a un nouvel environnement academique et culturel europeen. Renforcement des competences techniques et interculturelles.</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-date">Septembre 2022 — Juin 2024</div>
+                <div class="timeline-title">Cycle Ingenieur — Informatique et Reseaux</div>
+                <div class="timeline-place">ISEN, France</div>
+                <div class="timeline-desc">Deux annees de formation en ingenierie informatique et reseaux. Reorientation vers l'ESAIP pour une specialisation en intelligence artificielle, domaine plus en phase avec mes ambitions professionnelles.</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-date">2020 — 2022</div>
+                <div class="timeline-title">Classes Preparatoires aux Grandes Ecoles — Filiere MP</div>
+                <div class="timeline-place">CPGE Tanger, Maroc</div>
+                <div class="timeline-desc">Formation intensive en mathematiques, physique et informatique. Preparation aux concours d'entree des grandes ecoles d'ingenieurs.</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-date">2020</div>
+                <div class="timeline-title">Baccalaureat Scientifique</div>
+                <div class="timeline-place">Lycee Arsalane, Tanger, Maroc</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── EXPERIENCES ── -->
+    <section id="experiences">
+        <div class="section-header">
+            <div class="eyebrow">Experiences professionnelles</div>
+            <h2>Mes <em>experiences</em></h2>
+        </div>
+
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-date">2024 — 2026</div>
+                <div class="timeline-title">Etudiant-ingenieur en IA &amp; Computer Vision</div>
+                <div class="timeline-place">Projets academiques — ESAIP Angers</div>
+                <div class="timeline-desc">Conception et developpement de solutions d'IA appliquee dans le cadre du cycle ingenieur : pipelines de vision par ordinateur, fine-tuning de modeles, evaluation de LLMs, applications full-stack integrant des API d'IA. Travail en equipe avec production de livrables techniques (notebooks, rapports, applications).</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-date">Ete 2019, Ete 2021</div>
+                <div class="timeline-title">Employe polyvalent — Grande distribution</div>
+                <div class="timeline-place">Supermarches, Tanger, Maroc</div>
+                <div class="timeline-desc">Gestion de la mise en rayon, accueil client et operations de caisse. Premiere experience du monde professionnel, developpement du sens du service et de l'organisation dans un environnement a rythme soutenu.</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-date">Periodes ponctuelles</div>
+                <div class="timeline-title">Tuteur en mathematiques</div>
+                <div class="timeline-place">Cours particuliers, Tanger</div>
+                <div class="timeline-desc">Accompagnement de deux collegiens en mathematiques. Conception d'exercices adaptes, suivi des progres et transmission de methodes de travail rigoureuses.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── PROJETS ── -->
+    <section id="projets">
+        <div class="section-header">
+            <div class="eyebrow">Realisations techniques</div>
+            <h2>Projets <em>realises</em></h2>
+        </div>
+
+        <div class="cards-grid">
+            <!-- BoardTwin -->
+            <div class="card">
+                <div class="card-badge">Projet majeur ING4</div>
+                <h3>BoardTwin — Pipeline OCR photo de tableau blanc vers PDF structure</h3>
+                <div class="card-context">Equipe de 6 personnes — ESAIP 2025/2026</div>
+                <p>Conception d'un pipeline complet de vision par ordinateur pour convertir des photos de tableaux blancs en PDF structures. Role principal : architecture du pipeline et orchestration spatiale des blocs detectes. Integration de YOLO-World pour la detection, Surya pour l'analyse de layout, TrOCR et Tesseract pour l'OCR, avec une interface Streamlit et un suivi via MLflow.</p>
+                <div class="tags">
+                    <span class="tag">YOLO-World</span>
+                    <span class="tag">Surya</span>
+                    <span class="tag">TrOCR</span>
+                    <span class="tag">OpenCV</span>
+                    <span class="tag">MLflow</span>
+                    <span class="tag">Streamlit</span>
+                    <span class="tag">Python</span>
+                </div>
+            </div>
+
+            <!-- Multi-agents -->
+            <div class="card">
+                <div class="card-badge">Projet ING4</div>
+                <h3>Systeme multi-agents d'aide a la decision commerciale</h3>
+                <div class="card-context">Equipe de 3 — ESAIP 2025/2026</div>
+                <p>Conception d'un systeme de 7 agents specialises pour evaluer des communes francaises comme sites d'implantation commerciale. Integration de 6 sources de donnees publiques francaises avec des contraintes strictes de budget API. Architecture multi-agents avec orchestration et synthese des recommandations.</p>
+                <div class="tags">
+                    <span class="tag">Multi-Agents</span>
+                    <span class="tag">API REST</span>
+                    <span class="tag">Python</span>
+                    <span class="tag">Aide a la decision</span>
+                </div>
+            </div>
+
+            <!-- AI Challenge -->
+            <div class="card">
+                <div class="card-badge">Challenge IA</div>
+                <h3>Detection de defauts industriels — MVTec AD</h3>
+                <div class="card-context">Binome — ESAIP 2025</div>
+                <p>Challenge en temps limite : detection d'anomalies sur le dataset MVTec AD en utilisant PatchCore avec un backbone WideResNet-50-2. Travail sur l'extraction de features, le scoring d'anomalies et l'optimisation du pipeline de detection.</p>
+                <div class="tags">
+                    <span class="tag">PatchCore</span>
+                    <span class="tag">WideResNet-50-2</span>
+                    <span class="tag">Anomaly Detection</span>
+                    <span class="tag">PyTorch</span>
+                </div>
+            </div>
+
+            <!-- CycleGAN -->
+            <div class="card">
+                <div class="card-badge">Vision &amp; GAN</div>
+                <h3>CycleGAN — Transfert de style Monet (Kaggle)</h3>
+                <div class="card-context">Challenge Kaggle — 2025</div>
+                <p>Optimisation d'un modele CycleGAN pour transformer des photos en peintures de style Monet. Resolution de problemes de compatibilite GPU (P100 vs T4), tuning des hyperparametres et amelioration du score FID. Debug de l'architecture multi-GPU et gestion des soumissions Kaggle.</p>
+                <div class="tags">
+                    <span class="tag">CycleGAN</span>
+                    <span class="tag">PyTorch</span>
+                    <span class="tag">Kaggle</span>
+                    <span class="tag">GPU</span>
+                    <span class="tag">Image Synthesis</span>
+                </div>
+            </div>
+
+            <!-- MAB -->
+            <div class="card">
+                <div class="card-badge">ML / Reinforcement</div>
+                <h3>Multi-Armed Bandit — Recommandation de films (MovieLens)</h3>
+                <div class="card-context">Equipe de 3, rapport complet — ESAIP 2024/2025</div>
+                <p>Application et comparaison de 7 algorithmes de bandits manchots sur MovieLens, incluant un algorithme original VolatileUCB. Analyse approfondie montrant pourquoi LinUCB surpasse les approches de volatilite explicite. Rapport complet et notebook Jupyter.</p>
+                <div class="tags">
+                    <span class="tag">Bandit Manchot</span>
+                    <span class="tag">UCB</span>
+                    <span class="tag">LinUCB</span>
+                    <span class="tag">VolatileUCB</span>
+                    <span class="tag">Python</span>
+                </div>
+            </div>
+
+            <!-- LLM Eval -->
+            <div class="card">
+                <div class="card-badge">NLP / LLM</div>
+                <h3>Evaluation de LLMs — LLaMA, Mistral, Phi4-mini</h3>
+                <div class="card-context">TP Evaluation — ESAIP 2025</div>
+                <p>Comparaison systematique de trois modeles de langage via Promptfoo avec differentes strategies de prompting (zero-shot, few-shot, chain-of-thought). Analyse quantitative et qualitative des performances sur Google Colab avec Ollama.</p>
+                <div class="tags">
+                    <span class="tag">Promptfoo</span>
+                    <span class="tag">LLaMA</span>
+                    <span class="tag">Mistral</span>
+                    <span class="tag">Ollama</span>
+                    <span class="tag">Prompt Engineering</span>
+                </div>
+            </div>
+
+            <!-- DataViz -->
+            <div class="card">
+                <div class="card-badge">Data Viz</div>
+                <h3>Visualisation de donnees — Correction de 24 graphiques</h3>
+                <div class="card-context">TP DataViz — ESAIP 2024/2025</div>
+                <p>Analyse et correction de 24 visualisations defectueuses en appliquant les principes de Tufte et Bertin. Production d'un notebook, d'un rapport et developpement d'un regard critique sur la communication par la donnee.</p>
+                <div class="tags">
+                    <span class="tag">Tufte</span>
+                    <span class="tag">Bertin</span>
+                    <span class="tag">Matplotlib</span>
+                    <span class="tag">Seaborn</span>
+                    <span class="tag">Data Storytelling</span>
+                </div>
+            </div>
+
+            <!-- Instagram Tool -->
+            <div class="card">
+                <div class="card-badge">Projet personnel</div>
+                <h3>Outil d'analyse de followers Instagram</h3>
+                <div class="card-context">Developpement solo</div>
+                <p>Application web permettant d'analyser et categoriser les comptes non-reciproques sur Instagram. Interface React avec integration de l'API Anthropic pour la classification intelligente des comptes.</p>
+                <div class="tags">
+                    <span class="tag">React</span>
+                    <span class="tag">Anthropic API</span>
+                    <span class="tag">JavaScript</span>
+                </div>
+            </div>
+
+            <!-- Investment Memo -->
+            <div class="card">
+                <div class="card-badge">Projet personnel</div>
+                <h3>Generateur de memorandum d'investissement</h3>
+                <div class="card-context">Developpement solo</div>
+                <p>Application full-stack generant des memorandums d'investissement a partir de donnees financieres Yahoo Finance. Backend Node.js, frontend React, et generation de contenu via l'API Gemini.</p>
+                <div class="tags">
+                    <span class="tag">React</span>
+                    <span class="tag">Node.js</span>
+                    <span class="tag">Yahoo Finance</span>
+                    <span class="tag">Gemini API</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── BENEVOLE ── -->
+    <section id="benevole">
+        <div class="section-header">
+            <div class="eyebrow">Engagement citoyen</div>
+            <h2>Engagement <em>benevole</em></h2>
+        </div>
+
+        <div class="benevole-item">
+            <h3>Benevole developpeur — EntrepreneurLife</h3>
+            <div class="card-context">Association digitale — En cours</div>
+            <p>Engagement au sein d'EntrepreneurLife, association 100% digitale au service des entrepreneurs en difficulte partout en France. Contribution technique au site web de l'association : integration de fonctionnalites liees a l'IA et developpement d'un chatbot pour ameliorer l'accompagnement des beneficiaires.</p>
+            <div class="tags" style="margin-top:0.75rem;">
+                <span class="tag">Developpement web</span>
+                <span class="tag">Chatbot IA</span>
+                <span class="tag">Engagement associatif</span>
+            </div>
+        </div>
+
+        <div class="benevole-item">
+            <h3>Tutorat academique — Preparation aux concours</h3>
+            <div class="card-context">Accompagnement familial — 2025/2026</div>
+            <p>Accompagnement d'un cousin en classe preparatoire (SUP) : cours de soutien en mathematiques et en methode de travail. Transmission de l'experience des classes preparatoires et aide a la preparation aux concours d'entree en ecoles d'ingenieurs.</p>
+            <div class="tags" style="margin-top:0.75rem;">
+                <span class="tag">Tutorat</span>
+                <span class="tag">Mathematiques</span>
+                <span class="tag">Transmission</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── SAVOIRS TECHNIQUES ── -->
+    <section id="savoirs">
+        <div class="section-header">
+            <div class="eyebrow">Connaissances</div>
+            <h2>Mes <em>savoirs</em> techniques</h2>
+        </div>
+
+        <div class="skills-category">
+            <div class="skills-category-title">Intelligence Artificielle &amp; Machine Learning</div>
+            <div class="skill-row">
+                <span class="skill-name">Python / ML (sklearn, PyTorch)</span>
+                <span class="skill-level level-avance">Avance</span>
+            </div>
+            <div class="skill-row">
+                <span class="skill-name">Computer Vision (OpenCV, YOLO, TrOCR, Surya)</span>
+                <span class="skill-level level-avance">Avance</span>
+            </div>
+            <div class="skill-row">
+                <span class="skill-name">IA Generative (CycleGAN, LLM, Fine-tuning)</span>
+                <span class="skill-level level-avance">Avance</span>
+            </div>
+            <div class="skill-row">
+                <span class="skill-name">Reinforcement Learning (MAB, CMAB)</span>
+                <span class="skill-level level-confirme">Confirme</span>
+            </div>
+            <div class="skill-row">
+                <span class="skill-name">MLflow / Suivi d'experience</span>
+                <span class="skill-level level-confirme">Confirme</span>
+            </div>
+        </div>
+
+        <div class="skills-category">
+            <div class="skills-category-title">Developpement logiciel</div>
+            <div class="skill-row">
+                <span class="skill-name">React / Node.js / JavaScript</span>
+                <span class="skill-level level-confirme">Confirme</span>
+            </div>
+            <div class="skill-row">
+                <span class="skill-name">Streamlit</span>
+                <span class="skill-level level-confirme">Confirme</span>
+            </div>
+            <div class="skill-row">
+                <span class="skill-name">HTML / CSS</span>
+                <span class="skill-level level-confirme">Confirme</span>
+            </div>
+            <div class="skill-row">
+                <span class="skill-name">Git / GitHub</span>
+                <span class="skill-level level-confirme">Confirme</span>
+            </div>
+            <div class="skill-row">
+                <span class="skill-name">SQL</span>
+                <span class="skill-level level-intermediaire">Intermediaire</span>
+            </div>
+        </div>
+
+        <div class="skills-category">
+            <div class="skills-category-title">Outils &amp; Environnements</div>
+            <div class="skill-row">
+                <span class="skill-name">Jupyter / Google Colab</span>
+                <span class="skill-level level-expert">Expert</span>
+            </div>
+            <div class="skill-row">
+                <span class="skill-name">NVIDIA CUDA / GPU Computing</span>
+                <span class="skill-level level-confirme">Confirme</span>
+            </div>
+            <div class="skill-row">
+                <span class="skill-name">VS Code / Antigravity</span>
+                <span class="skill-level level-confirme">Confirme</span>
+            </div>
+        </div>
+
+        <div class="skills-category">
+            <div class="skills-category-title">Langues</div>
+            <div class="skill-row">
+                <span class="skill-name">Arabe</span>
+                <span class="skill-level level-natif">Langue maternelle</span>
+            </div>
+            <div class="skill-row">
+                <span class="skill-name">Francais</span>
+                <span class="skill-level level-courant">Courant</span>
+            </div>
+            <div class="skill-row">
+                <span class="skill-name">Anglais</span>
+                <span class="skill-level level-courant">Courant — TOEIC 960</span>
+            </div>
+            <div class="skill-row">
+                <span class="skill-name">Espagnol</span>
+                <span class="skill-level level-b1">B1</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── SAVOIR-FAIRE ── -->
+    <section id="savoirfaire">
+        <div class="section-header">
+            <div class="eyebrow">Competences developpees</div>
+            <h2>Mon <em>savoir-faire</em></h2>
+        </div>
+
+        <div class="sf-item">
+            <h3>Conception et architecture de pipelines de vision par ordinateur</h3>
+            <p>A travers le projet BoardTwin et ses 12 iterations successives, j'ai developpe la capacite de concevoir des pipelines de computer vision complets : du preprocessing d'image (correction de perspective, seuillage adaptatif, detection de contours) a la generation de PDF structures, en passant par l'integration de modeles de detection et d'OCR. Chaque iteration a ete l'occasion d'identifier des limites et de les resoudre.</p>
+        </div>
+
+        <div class="sf-item">
+            <h3>Developpement full-stack d'applications integrant l'IA</h3>
+            <p>Mes projets personnels (outil d'analyse Instagram, generateur de memorandum d'investissement) m'ont permis de maitriser le cycle complet du developpement : conception du frontend React, implementation du backend Node.js, et integration d'APIs d'IA (Anthropic, Gemini) pour enrichir les fonctionnalites. Cette polyvalence me permet de livrer des applications fonctionnelles de bout en bout.</p>
+        </div>
+
+        <div class="sf-item">
+            <h3>Evaluation rigoureuse et benchmarking de modeles</h3>
+            <p>Lors du TP d'evaluation LLM et du challenge de detection de defauts industriels, j'ai mis en pratique une demarche structuree de benchmark : definition de criteres, conception de protocoles de test, collecte et analyse comparative des resultats. Cette rigueur experimentale s'applique aussi bien aux modeles de langage qu'aux modeles de vision.</p>
+        </div>
+
+        <div class="sf-item">
+            <h3>Travail en equipe et coordination technique</h3>
+            <p>Le projet BoardTwin (6 personnes) et le systeme multi-agents (3 personnes) m'ont confronte a la coordination de contributions techniques diverses : gestion des dependances entre modules, repartition des taches, integration continue du travail de chacun et preparation collective des soutenances.</p>
+        </div>
+
+        <div class="sf-item">
+            <h3>Resolution iterative de problemes techniques complexes</h3>
+            <p>Qu'il s'agisse des problemes de compatibilite GPU sur CycleGAN, du debugging de 12 versions successives du pipeline OCR, ou de la gestion des erreurs de soumission Kaggle, j'ai developpe un reflexe d'iteration methodique : diagnostiquer, isoler, corriger, valider. L'approche par iteration est au coeur de ma methode de travail.</p>
+        </div>
+    </section>
+
+    <!-- ── SAVOIR-ETRE ── -->
+    <section id="savoiretre">
+        <div class="section-header">
+            <div class="eyebrow">Personnalite et qualites</div>
+            <h2>Mon <em>savoir-etre</em></h2>
+        </div>
+
+        <div class="sf-item">
+            <h3>Rigueur et perseverance</h3>
+            <p>Douze iterations du pipeline OCR, des problemes GPU resolus un par un, des soumissions Kaggle debuggees jusqu'a la derniere erreur : ma methode de travail repose sur la perseverance et le refus de laisser un probleme non resolu. La rigueur n'est pas un trait impose, c'est un reflexe.</p>
+        </div>
+
+        <div class="sf-item">
+            <h3>Adaptabilite</h3>
+            <p>De Tanger a Angers en passant par l'ISEN puis Budapest, j'ai appris a m'adapter rapidement a des environnements academiques, culturels et techniques tres differents. Le changement d'ecole vers l'ESAIP n'etait pas un echec mais un choix lucide vers un domaine qui me correspond davantage.</p>
+        </div>
+
+        <div class="sf-item">
+            <h3>Autonomie</h3>
+            <p>Mes projets personnels (outil Instagram, generateur de memorandum, analyse BlaBlaCar) temoignent d'une capacite a identifier un besoin, concevoir une solution et la developper seul de A a Z. Je n'attends pas qu'on me donne un cahier des charges pour construire.</p>
+        </div>
+
+        <div class="sf-item">
+            <h3>Esprit critique</h3>
+            <p>J'aborde chaque projet avec un regard analytique : identifier les faiblesses avant qu'elles ne deviennent des blocages, questionner les choix techniques, et preferer une solution solide a une solution rapide. Cet esprit critique s'applique aussi a mon propre travail.</p>
+        </div>
+
+        <div class="sf-item">
+            <h3>Curiosite technique</h3>
+            <p>De la vision par ordinateur au reinforcement learning, du developpement React a l'analyse forensique de PDF, mes centres d'interet techniques sont larges et alimentes par une curiosite sincere. J'explore au-dela du programme parce que c'est ce qui rend l'ingenierie interessante.</p>
+        </div>
+
+        <div class="sf-item">
+            <h3>Engagement</h3>
+            <p>Mon investissement benevole chez EntrepreneurLife et le tutorat que j'apporte a mon entourage illustrent une volonte de mettre mes competences au service des autres, au-dela du cadre academique. L'ingenierie prend son sens quand elle est utile.</p>
+        </div>
+    </section>
+
+    <!-- ── AMBITIONS ── -->
+    <section id="ambitions">
+        <div class="section-header">
+            <div class="eyebrow">Projet professionnel</div>
+            <h2>Mes <em>ambitions</em></h2>
+        </div>
+
+        <div class="ambitions-grid">
+            <div class="ambition-box">
+                <h3>Objectif cette annee</h3>
+                <ul>
+                    <li>Decrocher un stage en computer vision ou IA appliquee</li>
+                    <li>Consolider mes competences en deploiement de modeles</li>
+                    <li>Contribuer a un projet IA avec un impact concret</li>
+                </ul>
+            </div>
+            <div class="ambition-box">
+                <h3>3 forces</h3>
+                <ul>
+                    <li>Polyvalence technique (CV, ML, GenAI, full-stack)</li>
+                    <li>Capacite a iterer et livrer des solutions fonctionnelles</li>
+                    <li>Parcours international et adaptabilite (Maroc, France, Hongrie)</li>
+                </ul>
+            </div>
+            <div class="ambition-box">
+                <h3>3 points d'attention</h3>
+                <ul>
+                    <li>Approfondir MLOps et deploiement (Docker, CI/CD)</li>
+                    <li>Accumuler de l'experience en environnement professionnel</li>
+                    <li>Developper mon reseau dans le domaine CV/IA</li>
+                </ul>
+            </div>
+            <div class="ambition-box">
+                <h3>Objectif professionnel</h3>
+                <ul>
+                    <li>Devenir ingenieur IA specialise en vision par ordinateur</li>
+                    <li>Travailler sur des systemes de perception et d'analyse visuelle</li>
+                    <li>Evoluer vers des roles d'architecte de solutions IA</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="ambitions-grid" style="grid-template-columns:1fr;">
+            <div class="ambition-box">
+                <h3>3 motivations</h3>
+                <ul>
+                    <li>Le defi de faire comprendre le monde visuel aux machines</li>
+                    <li>La satisfaction de resoudre des problemes concrets par la technique</li>
+                    <li>L'envie de construire des outils qui ont un usage reel</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="ambition-conclusion">
+            <p>Forme entre le Maroc, la France et la Hongrie, j'ai appris que la capacite d'adaptation est aussi importante que la competence technique. Mon parcours — des classes preparatoires MP a la specialisation IA en passant par une reorientation assumee — reflete une demarche pragmatique : aller la ou je peux avoir le plus d'impact. Je cherche un stage ou je pourrai appliquer mes competences en vision par ordinateur a des problemes reels, apprendre vite au contact de professionnels experimentes, et confirmer mon orientation vers une carriere d'ingenieur IA.</p>
+            <div class="devise">Comprendre par la pratique, avancer par l'iteration.</div>
+        </div>
+    </section>
+
+    <footer>
+        Mohammed Reda El Amrani — Carnet de Competences ING4 — ESAIP Angers — 2025/2026
+    </footer>
+
+</main>
+
+<script>
+    // Active nav link on scroll
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('nav a[href^="#"]');
+
+    window.addEventListener('scroll', () => {
+        let current = '';
+        sections.forEach(section => {
+            const top = section.offsetTop - 120;
+            if (window.scrollY >= top) current = section.getAttribute('id');
+        });
+        navLinks.forEach(link => {
+            link.classList.remove('active');
+            if (link.getAttribute('href') === '#' + current) link.classList.add('active');
+        });
+    });
+</script>
+
+</body>
+</html>
